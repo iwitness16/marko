@@ -361,6 +361,7 @@ No clear coat damage`
 };
 
 document.addEventListener('DOMContentLoaded', function() {
+  if (window._categoryLoaderActive) return;
   console.log('Exterior Aero Products JS loaded');
   console.log('Products count:', window.CategoryProducts.products.length);
   

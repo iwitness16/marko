@@ -568,6 +568,7 @@ Once in place, you'll immediately notice the full LED upgrade, providing brighte
 };
 
 document.addEventListener('DOMContentLoaded', function() {
+  if (window._categoryLoaderActive) return;
   if (document.getElementById('categoryProducts')) {
     // Check for ?product=ID or pretty URL slug
     const urlParams = new URLSearchParams(window.location.search);

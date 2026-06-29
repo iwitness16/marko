@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == '86partz.official@gmail.com';
+    }
+
+    function isPublicProduct() {
+      return !('active' in resource.data) || resource.data.active == true;
+    }
+
+    match /products/{productId} {
+      allow read: if isAdmin() || isPublicProduct();
+      allow write: if isAdmin();
+    }
+
+    match /meta/{docId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

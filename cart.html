@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Shopping Cart - GT86Partz</title>
+  <title>Shopping Cart - 86PARTS</title>
 
    Styles you already use 
   <link rel="stylesheet" href="styles.css" />
@@ -36,8 +36,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "url": "https://www.86partz.com",
-  "logo": "https://www.86partz.com/logo.jpg"
+  "url": "https://www.86PARTS.com",
+  "logo": "https://www.86PARTS.com/logo.jpg"
 }
 </script>
 
@@ -225,7 +225,7 @@
     <nav class="navbar">
       <div class="nav-container">
         <div class="nav-logo">
-          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo.jpg-TcqfBd0xwqxL4ERf3OEAf8TdxOYkYL.jpeg" alt="GT86Partz Logo" class="logo-img" />
+          <img src="images/logo.jpg" alt="86PARTS Logo" class="logo-img" />
         </div>
 
          
@@ -374,7 +374,7 @@
       <div class="footer-content">
         <div class="footer-section">
           <div class="footer-logo">
-            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo.jpg-TcqfBd0xwqxL4ERf3OEAf8TdxOYkYL.jpeg" alt="GT86Partz Logo" class="footer-logo-img" />
+            <img src="images/logo.jpg" alt="86PARTS Logo" class="footer-logo-img" />
           </div>
           <p class="footer-description">Your trusted source for high-quality automotive parts and accessories since 2021.</p>
         </div>
@@ -410,7 +410,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2025 GT86Partz. All rights reserved.</p>
+        <p>&copy; 2025 86PARTS. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -420,9 +420,9 @@
     <div class="invoice-card" role="dialog" aria-modal="true" aria-labelledby="invoiceTitle">
       <div class="invoice-header">
         <div class="invoice-brand">
-          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo.jpg-TcqfBd0xwqxL4ERf3OEAf8TdxOYkYL.jpeg" alt="GT86Partz Logo"/>
+          <img src="images/logo.jpg" alt="86PARTS Logo"/>
           <div class="brand-text">
-            <span class="brand-title">GT86Partz</span>
+            <span class="brand-title">86PARTS</span>
             <span class="brand-sub">Performance Parts & Accessories</span>
           </div>
         </div>
@@ -475,7 +475,7 @@
 
       <div class="invoice-footer">
         <div class="text-sm text-muted">
-          Thank you for your order with GT86Partz.
+          Thank you for your order with 86PARTS.
         </div>
         <div class="invoice-actions">
           <button id="printInvoiceBtn" class="btn-primary-solid" type="button">
@@ -492,7 +492,7 @@
    Your existing scripts 
   <script src="cart.js"></script>
   <script src="script.js"></script>
-  <!-- EmailJS for order emails to orders@86partz.com -->
+  <!-- EmailJS for order emails to orders@86PARTS.com -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="emailjs-config.js"></script>
 
@@ -619,7 +619,7 @@
       doc.open();
       doc.write(
         '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-        '<title>Invoice - GT86Partz</title><style>' +
+        '<title>Invoice - 86PARTS</title><style>' +
         'html, body { margin: 0; padding: 0; font-family: Inter, Arial, sans-serif; color: #0a0f1a; }' +
         '.wrap { padding: 24px; max-width: 900px; margin: 0 auto; }' +
         '.muted { color: #6b7280; }.hdr { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #e9eef7; padding-bottom:12px; margin-bottom:16px; }' +
@@ -737,9 +737,9 @@
           var invoiceSnapshot = `
             <div class="hdr">
               <div class="brand">
-                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo.jpg-TcqfBd0xwqxL4ERf3OEAf8TdxOYkYL.jpeg" alt="GT86Partz Logo" />
+                <img src="images/logo.jpg" alt="86PARTS Logo" />
                 <div>
-                  <div class="t">GT86Partz</div>
+                  <div class="t">86PARTS</div>
                   <div class="muted" style="font-size:12px;">Performance Parts & Accessories</div>
                 </div>
               </div>
@@ -789,7 +789,7 @@
             </div>
 
             ${order.notes ? '<div class="notes"><strong>Special Instructions:</strong> ' + order.notes + '</div>' : ''}
-            <div class="muted" style="margin-top:12px;font-size:12px;">Thank you for your order with GT86Partz.</div>
+            <div class="muted" style="margin-top:12px;font-size:12px;">Thank you for your order with 86PARTS.</div>
           `;
           openPrintWindow(invoiceSnapshot);
         });
@@ -803,7 +803,7 @@
       openInvoiceModal();
     }
 
-    // --- EmailJS: send order to orders@86partz.com ---
+    // --- EmailJS: send order to orders@86PARTS.com ---
     // Sanitize so values never break Handlebars ("corrupted dynamic variables").
     // Strip curly braces and backslash; collapse whitespace; cap length for large fields.
     function sanitizeEmailJSParam(val, maxLen) {
@@ -827,9 +827,9 @@
         return title + ' x' + qty + ' @ $' + up.toFixed(2) + ' = $' + st.toFixed(2);
       }).join(' | ');
       var templateParams = {
-        to_email: sanitizeEmailJSParam((config.toEmail && config.toEmail !== '') ? config.toEmail : 'orders@86partz.com'),
-        from_email: sanitizeEmailJSParam((config.fromEmail && config.fromEmail !== '') ? config.fromEmail : 'orders@86partz.com'),
-        from_name: sanitizeEmailJSParam((config.fromName && config.fromName !== '') ? config.fromName : '86Partz Orders'),
+        to_email: sanitizeEmailJSParam((config.toEmail && config.toEmail !== '') ? config.toEmail : 'orders@86PARTS.com'),
+        from_email: sanitizeEmailJSParam((config.fromEmail && config.fromEmail !== '') ? config.fromEmail : 'orders@86PARTS.com'),
+        from_name: sanitizeEmailJSParam((config.fromName && config.fromName !== '') ? config.fromName : '86PARTS Orders'),
         reply_to: sanitizeEmailJSParam(order.customer.email),
         order_id: sanitizeEmailJSParam(order.id),
         order_date: sanitizeEmailJSParam(order.date),
@@ -849,7 +849,7 @@
       }
       emailjs.init(config.publicKey);
       emailjs.send(config.serviceId, config.templateId, templateParams)
-        .then(function() { console.log('Order email sent to orders@86partz.com'); })
+        .then(function() { console.log('Order email sent to orders@86PARTS.com'); })
         .catch(function(err) { console.warn('Order email failed:', err); });
     }
 

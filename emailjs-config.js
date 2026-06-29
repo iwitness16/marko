@@ -7,5 +7,5 @@ window.EMAILJS_ORDER_CONFIG = {
   publicKey: 'cGQL-VJm_U10wFXH9',
   toEmail: '86partz.official@gmail.com',    // Recipient (also sent as template var for template override)
   fromEmail: '86partz.official@gmail.com', // Sender address (if your template/service allows overriding)
-  fromName: '86Partz Orders',      // Optional: "From" display name (if your template uses it)
+  fromName: '86PARTS Orders',      // Optional: "From" display name (if your template uses it)
 };

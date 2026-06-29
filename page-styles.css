@@ -228,6 +228,7 @@
   
 /* --- Product Card Image Improvements --- */
 .product-card {
+  position: relative;
   background: #fff;
   border-radius: 10px;
   box-shadow: 0 2px 12px rgba(0,0,0,0.08);
@@ -240,6 +241,20 @@
 }
 .product-card:hover {
   box-shadow: 0 6px 24px rgba(0,0,0,0.13);
+}
+.product-badge-new {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #b80000;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  z-index: 2;
 }
 .product-image {
   width: 100%;

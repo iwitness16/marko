@@ -344,6 +344,7 @@ Enhance your driving experience and elevate your vehicle's interior with this co
 };
 
 document.addEventListener('DOMContentLoaded', function() {
+  if (window._categoryLoaderActive) return;
   if (document.getElementById('categoryProducts')) {
     // Check for ?product=ID (shared links) or path-based routing
     const params = new URLSearchParams(window.location.search);

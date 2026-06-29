@@ -1,7 +1,8 @@
 // search-results.js: Handles dynamic search results rendering for search.html
 
-// Helper: Get all products from SEARCH_INDEX (search-data.js)
+// Helper: Get all products (static + dynamic)
 function getAllProducts() {
+    if (window.getSearchProducts) return window.getSearchProducts();
     var idx = window.SEARCH_INDEX;
     if (idx && Array.isArray(idx) && idx.length > 0) return idx;
     if (idx && typeof idx.length === 'number' && idx.length > 0) return Array.prototype.slice.call(idx);
@@ -60,8 +61,6 @@ function renderSearchResults(results, query) {
         results.map(p => {
             let img = p.image || (p.images && p.images[0]) || '';
             let price = p.price ? (typeof p.price === 'string' ? p.price : `$${p.price}`) : '';
-            let slug = (p.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/-+/g, '-');
-            let prettyUrl = window.location.origin + window.location.pathname.replace(/\/search\.html.*/, '') + '/' + p.id + '-' + slug;
             return `
             <div class="product-card" data-product-id="${p.id}" style="background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.07);padding:1.1em 1em 1.3em 1em;transition:box-shadow 0.2s;">
                 <img src="${img}" alt="${p.name}" class="product-image" style="width:100%;height:170px;object-fit:cover;border-radius:8px 8px 0 0;box-shadow:0 1px 6px rgba(0,0,0,0.08);margin-bottom:0.7em;">
@@ -70,7 +69,7 @@ function renderSearchResults(results, query) {
                     <div class="product-price" style="font-size:1.05rem;color:#b80000;font-weight:500;margin-bottom:0.5em;">$${p.price}</div>
                     <div class="product-actions" style="margin-bottom:0.7em;display:flex;gap:0.5em;">
                         <button class="btn btn-small btn-outline see-details-btn" data-id="${p.id}">See Details</button>
-                        <button class="btn btn-small btn-social copy-link-btn" data-link="${prettyUrl}"><i class="fas fa-share-alt" style="margin-right:0.4em;"></i>Copy Link</button>
+                        <button class="btn btn-small btn-social copy-link-btn" data-id="${p.id}" data-name="${(p.name || '').replace(/"/g, '&quot;')}"><i class="fas fa-share-alt" style="margin-right:0.4em;"></i>Copy Link</button>
                     </div>
                     <div class="quantity-controls" style="display:flex;align-items:center;gap:0.7rem;margin:1em 0;">
                         <button class="quantity-btn qtyDec" data-id="${p.id}" style="font-size:1.3rem;width:2.2em;height:2.2em;border-radius:50%;border:1px solid #ddd;background:#fafafa;cursor:pointer;">-</button>
@@ -83,14 +82,16 @@ function renderSearchResults(results, query) {
             `;
         }).join('') + `</div>`;
 
-    // Copy Link functionality
+    // Copy Link — unified routing
     container.querySelectorAll('.copy-link-btn').forEach(btn => {
-        btn.onclick = function() {
-            const link = btn.getAttribute('data-link');
-            navigator.clipboard.writeText(link).then(() => {
-                btn.innerHTML = '<i class="fas fa-share-alt" style="margin-right:0.4em;"></i>Link Copied!';
-                setTimeout(() => { btn.innerHTML = '<i class="fas fa-share-alt" style="margin-right:0.4em;"></i>Copy Link'; }, 1400);
-            });
+        btn.onclick = function () {
+            const productId = btn.getAttribute('data-id');
+            const productName = btn.getAttribute('data-name');
+            if (window.productRouter) {
+                window.productRouter.copyProductLink(productId, productName);
+            }
+            btn.innerHTML = '<i class="fas fa-share-alt" style="margin-right:0.4em;"></i>Link Copied!';
+            setTimeout(() => { btn.innerHTML = '<i class="fas fa-share-alt" style="margin-right:0.4em;"></i>Copy Link'; }, 1400);
         };
     });
 
@@ -116,7 +117,7 @@ function renderSearchResults(results, query) {
         btn.onclick = function() {
             const card = btn.closest('.product-card');
             const id = parseInt(card.getAttribute('data-product-id'));
-            const product = (window.SEARCH_INDEX || []).find(p => p.id === id);
+            const product = (window.getSearchProducts ? window.getSearchProducts() : window.SEARCH_INDEX || []).find(p => p.id === id);
             if (!product) return;
             let qty = parseInt(card.querySelector('.qtyVal').textContent) || 1;
             // Use global addToCart if available, else fallback
@@ -171,7 +172,7 @@ function renderSearchResults(results, query) {
         btn.onclick = function() {
             const id = parseInt(btn.getAttribute('data-id'));
             // Use the current search results to find the product, not the global SEARCH_INDEX
-            const product = results.find(p => p.id === id);
+            const product = results.find(p => p.id === id) || (window.getSearchProducts ? window.getSearchProducts() : []).find(p => p.id === id);
             if (!product) return;
             // Remove any existing modal before creating a new one
             let oldModal = document.getElementById('searchProductDetailModal');
@@ -179,9 +180,6 @@ function renderSearchResults(results, query) {
             let modal = document.createElement('div');
             modal.className = 'product-detail';
             modal.id = 'searchProductDetailModal';
-            let slug = (product.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/-+/g, '-');
-            let base = window.location.origin + window.location.pathname.replace(/\/search\.html.*/, '');
-            let prettyUrl = base + '/' + product.id + '-' + slug;
             // Main image (first image or image field)
             let mainImg = product.image || (product.images && product.images[0]) || '';
             // All images (main + additional)
@@ -217,7 +215,7 @@ function renderSearchResults(results, query) {
                         <div class=\"product-info\"> 
                             <div id=\"searchDetailPrice\">$${product.price}</div>
                             <div id=\"searchDetailDescription\">${product.description}</div>
-                            <button class=\"btn btn-social copy-link-btn-modal\" data-link=\"${prettyUrl}\" style=\"margin:0.7em 0 1.1em 0;padding:0.3em 0.8em;font-size:1em;width:100%;\"><i class=\\"fas fa-share-alt\\" style=\\"margin-right:0.4em;\\"></i>Copy Link to This Product</button>
+                            <button class="btn btn-social copy-link-btn-modal" data-id="${product.id}" data-name="${(product.name || '').replace(/"/g, '&quot;')}" style="margin:0.7em 0 1.1em 0;padding:0.3em 0.8em;font-size:1em;width:100%;"><i class=\"fas fa-share-alt\" style=\"margin-right:0.4em;\"></i>Copy Link to This Product</button>
                             <div style=\"display:flex;align-items:center;gap:0.7rem;margin-bottom:1.2rem;\"> 
                                 <button id=\"qtyDecModal\" style=\"font-size:1.3rem;width:2.2em;height:2.2em;border-radius:50%;border:1px solid #ddd;background:#fafafa;cursor:pointer;\">-</button>
                                 <span id=\"qtyValModal\" style=\"font-size:1.2rem;min-width:2em;display:inline-block;text-align:center;\">1</span>
@@ -239,15 +237,17 @@ function renderSearchResults(results, query) {
                     setTimeout(() => { if (overlay.parentNode) overlay.parentNode.removeChild(overlay); }, 300);
                 }
             });
-            // Copy link in modal
+            // Copy link in modal — unified routing
             const copyBtnModal = modal.querySelector('.copy-link-btn-modal');
             if (copyBtnModal) {
-                copyBtnModal.onclick = function() {
-                    const link = copyBtnModal.getAttribute('data-link');
-                    navigator.clipboard.writeText(link).then(() => {
-                        copyBtnModal.textContent = 'Link Copied!';
-                        setTimeout(() => { copyBtnModal.innerHTML = `<i class=\"fas fa-share-alt\" style=\"margin-right:0.4em;\"></i>Copy Link to This Product`; }, 1400);
-                    });
+                copyBtnModal.onclick = function () {
+                    const pid = copyBtnModal.getAttribute('data-id');
+                    const pname = copyBtnModal.getAttribute('data-name');
+                    if (window.productRouter) {
+                        window.productRouter.copyProductLink(pid, pname);
+                    }
+                    copyBtnModal.textContent = 'Link Copied!';
+                    setTimeout(() => { copyBtnModal.innerHTML = '<i class="fas fa-share-alt" style="margin-right:0.4em;"></i>Copy Link to This Product'; }, 1400);
                 };
             }
             // Image click-to-enlarge/gallery logic
@@ -357,10 +357,17 @@ function getQueryParam(name) {
     return '';
 }
 
-window.addEventListener('DOMContentLoaded', function() {
+window.addEventListener('DOMContentLoaded', async function() {
     const q = getQueryParam('q').trim();
     const titleEl = document.getElementById('searchTitle');
     const containerEl = document.getElementById('searchResultsContainer');
+
+    if (window.ProductsService && window.isFirebaseConfigured && window.isFirebaseConfigured()) {
+        try {
+            await window.ProductsService.getAllProductsForSearch();
+        } catch (e) { /* static fallback */ }
+    }
+
     if (!q) {
         titleEl.textContent = 'Your search was not found.';
         containerEl.innerHTML = '<p style="margin:1rem 0 1.5rem;color:#555;font-size:1.05rem;">No search query was provided. Please search from the homepage.</p><a href="index.html" class="btn btn-primary">Back to home</a>';

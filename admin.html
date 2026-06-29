@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — 86PARTS</title>
+  <link rel="icon" href="/logo.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="/images/logo.jpg">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <img src="images/logo.jpg" alt="86PARTS" class="login-logo">
+      <h1>86PARTS Admin</h1>
+      <p class="login-subtitle">Sign in to manage your product catalog</p>
+      <form id="loginForm">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" required placeholder="86partz.official@gmail.com" value="86partz.official@gmail.com" autocomplete="username">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" required placeholder="Your password" autocomplete="current-password">
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        <p id="loginError" class="form-error" hidden></p>
+      </form>
+      <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to store</a>
+    </div>
+  </div>
+
+  <div id="dashboard" class="dashboard" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="images/logo.jpg" alt="86PARTS">
+        <span>86PARTS</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="products"><i class="fas fa-box"></i> Products</button>
+        <button class="nav-item" data-view="add"><i class="fas fa-plus-circle"></i> Add Product</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span id="adminEmail" class="admin-email"></span>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 id="viewTitle">Products</h2>
+        <a href="index.html" target="_blank" class="btn btn-outline btn-sm"><i class="fas fa-external-link-alt"></i> View Store</a>
+      </header>
+
+      <div id="configWarning" class="alert alert-warning" hidden>
+        <i class="fas fa-exclamation-triangle"></i>
+        Firebase is not configured yet. Edit <code>firebase-config.js</code> with your project credentials. See <code>FIREBASE_SETUP.md</code>.
+      </div>
+
+      <!-- Products List -->
+      <section id="productsView" class="view-panel">
+        <div class="toolbar">
+          <input type="search" id="productSearch" placeholder="Search products..." class="search-input">
+          <select id="categoryFilter" class="select-input">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div id="productsTableWrap" class="products-by-category">
+          <div id="productsByCategory"></div>
+        </div>
+        <p id="staticNote" class="help-text">
+          <i class="fas fa-info-circle"></i>
+          Legacy products (marked Static) are built into the site and cannot be deleted here. You can add new products that appear alongside them.
+        </p>
+      </section>
+
+      <!-- Add / Edit Product -->
+      <section id="addView" class="view-panel" hidden>
+        <form id="productForm" class="product-form">
+          <input type="hidden" id="editFirestoreId">
+          <input type="hidden" id="editProductId">
+
+          <div class="form-grid">
+            <div class="form-group span-2">
+              <label for="productName">Product Name *</label>
+              <input type="text" id="productName" required placeholder="e.g. VLAND Sequential LED Headlights">
+            </div>
+
+            <div class="form-group">
+              <label for="productPrice">Price (USD) *</label>
+              <input type="number" id="productPrice" required min="0" step="0.01" placeholder="450">
+            </div>
+
+            <div class="form-group">
+              <label for="productCategory">Category *</label>
+              <select id="productCategory" required></select>
+            </div>
+
+            <div class="form-group span-2">
+              <label>Primary Image *</label>
+              <div class="upload-zone" id="primaryUploadZone">
+                <input type="file" id="primaryImageFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+                <div class="upload-placeholder" id="primaryUploadPlaceholder">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <p>Click or drag to upload primary image</p>
+                  <small>Compressed & saved in Firestore — no paid Storage needed</small>
+                </div>
+                <img id="primaryImagePreview" class="upload-preview" hidden alt="Primary preview">
+              </div>
+              <label for="productImage" class="url-fallback-label">Or use existing filename / URL</label>
+              <input type="text" id="productImage" placeholder="51a.jpg or https://...">
+              <small>Upload compresses the image automatically. Or reuse existing site files like <code>51a.jpg</code></small>
+            </div>
+
+            <div class="form-group span-2">
+              <label>Additional Images</label>
+              <div class="upload-zone upload-zone-multi" id="additionalUploadZone">
+                <input type="file" id="additionalImageFiles" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+                <div class="upload-placeholder">
+                  <i class="fas fa-images"></i>
+                  <p>Click or drag to upload more images</p>
+                </div>
+              </div>
+              <div id="additionalPreviews" class="preview-grid"></div>
+              <label for="productImages" class="url-fallback-label">Or comma-separated filenames / URLs</label>
+              <input type="text" id="productImages" placeholder="51b.jpg, 51c.jpg">
+            </div>
+
+            <div class="form-group span-2">
+              <label for="productDescription">Description *</label>
+              <textarea id="productDescription" required rows="6" placeholder="Full product description..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="productCompatibility">Compatibility (optional)</label>
+              <input type="text" id="productCompatibility" placeholder="2013-2024 FR-S / BRZ / 86">
+            </div>
+
+            <div class="form-group">
+              <label for="productYear">Year (optional)</label>
+              <input type="text" id="productYear" placeholder="2013-2024">
+            </div>
+
+            <div class="form-group checkbox-group">
+              <label><input type="checkbox" id="productFeatured"> Featured on homepage</label>
+            </div>
+
+            <div class="form-group checkbox-group">
+              <label><input type="checkbox" id="productInStock" checked> In stock</label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="saveProductBtn"><i class="fas fa-save"></i> Save Product</button>
+            <button type="button" class="btn btn-ghost" id="cancelEditBtn">Cancel</button>
+          </div>
+          <p id="formError" class="form-error" hidden></p>
+          <p id="formSuccess" class="form-success" hidden></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Delete confirmation modal -->
+  <div id="deleteModal" class="modal" hidden>
+    <div class="modal-content">
+      <h3>Delete Product?</h3>
+      <p id="deleteModalText">This will remove the product from the store. This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button id="confirmDeleteBtn" class="btn btn-danger">Delete</button>
+        <button id="cancelDeleteBtn" class="btn btn-ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="product-categories.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="image-utils.js"></script>
+  <script src="products-service.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

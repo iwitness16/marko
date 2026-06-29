@@ -340,6 +340,7 @@ Forged from premium materials and precision-machined for perfect fitment, these 
 };
 
 document.addEventListener('DOMContentLoaded', function() {
+  if (window._categoryLoaderActive) return;
   if (document.getElementById('categoryProducts')) {
     var params = new URLSearchParams(window.location.search);
     var productIdParam = params.get('product');

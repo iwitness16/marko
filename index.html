@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GT86Partz - Premium Automotive Parts & Accessories</title>
+    <title>86PARTS - Premium Automotive Parts & Accessories</title>
     
     <!-- Open Graph Meta Tags for Social Media Sharing -->
-    <meta property="og:title" content="GT86Partz - High Quality Parts & Accessories">
+    <meta property="og:title" content="86PARTS - High Quality Parts & Accessories">
     <meta property="og:description" content="Shop GT86 parts and accessories. Engine, suspension, brakes, wheels, and more.">
-    <meta property="og:image" content="https://via.placeholder.com/1200x630?text=GT86Partz+Home">
+    <meta property="og:image" content="https://www.86partz.com/images/logo.jpg">
     <meta property="og:url" content="">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="GT86Partz">
+    <meta property="og:site_name" content="86PARTS">
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="GT86Partz - High Quality Parts & Accessories">
+    <meta name="twitter:title" content="86PARTS - High Quality Parts & Accessories">
     <meta name="twitter:description" content="Shop GT86 parts and accessories. Engine, suspension, brakes, wheels, and more.">
-    <meta name="twitter:image" content="https://via.placeholder.com/1200x630?text=GT86Partz+Home">
+    <meta name="twitter:image" content="https://www.86partz.com/images/logo.jpg">
     <link rel="stylesheet" href="styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,14 +34,15 @@ window.smartsupp||(function(d) {
 </script>
 <!-- Favicon -->
 <link rel="icon" href="/logo.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="/images/logo.jpg">
 
 <!-- Logo for Search Engines -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "url": "https://www.86partz.com",
-  "logo": "https://www.86partz.com/logo.jpg"
+  "url": "https://www.86PARTS.com",
+  "logo": "https://www.86PARTS.com/logo.jpg"
 }
 </script>
     <style>
@@ -126,28 +127,33 @@ window.smartsupp||(function(d) {
                 transition: opacity 1s;
             }
             .hero {
-                min-height: 420px;
+                min-height: 520px;
                 padding-top: 70px;
             }
             .hero-content {
-                padding: 0 0.5rem 1.5rem 0.5rem;
+                padding: 0 0.75rem 2rem 0.75rem;
             }
             .hero-search-bar {
                 margin-top: -1.5rem !important;
                 margin-bottom: 1rem !important;
             }
             .hero-content .container {
-                margin-top: 2.2rem;
+                margin-top: 1.75rem;
+                padding-bottom: 7.5rem;
             }
             .hero-logo-brand {
-                left: 1vw;
-                bottom: 1vw;
-                padding: 0.25rem;
-                border-width: 2.5px;
+                left: 50%;
+                right: auto;
+                bottom: 1.25rem;
+                transform: translateX(-50%);
+                padding: 0.2rem;
+                border-width: 2px;
             }
             .hero-logo-brand img {
-                height: 80px;
-                max-width: 120px;
+                height: 52px;
+                width: 52px;
+                max-width: 52px;
+                object-fit: contain;
             }
         }
 
@@ -257,6 +263,37 @@ window.smartsupp||(function(d) {
         }
     }
 
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    .hero-actions .btn {
+        min-width: 220px;
+        justify-content: center;
+    }
+    @media (max-width: 900px) {
+        .hero-actions .btn {
+            min-width: 200px;
+        }
+    }
+    @media (max-width: 600px) {
+        .hero-actions {
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero-actions .btn {
+            width: 100%;
+            max-width: 320px;
+            min-width: 0;
+            padding: 0.95rem 1.25rem;
+            font-size: 1rem;
+        }
+    }
+
     /* Brand logo at bottom left */
     .hero-logo-brand {
             position: absolute;
@@ -280,21 +317,29 @@ window.smartsupp||(function(d) {
             display: block;
         }
         @media (max-width: 900px) {
+            .hero-logo-brand {
+                left: 1.5rem;
+                bottom: 1.5rem;
+            }
             .hero-logo-brand img {
-                height: 80px;
-                max-width: 120px;
+                height: 72px;
+                max-width: 72px;
             }
         }
         @media (max-width: 600px) {
             .hero-logo-brand {
-                left: 1vw;
-                bottom: 1vw;
-                padding: 0.25rem;
-                border-width: 2.5px;
+                left: 50%;
+                right: auto;
+                bottom: 1.25rem;
+                transform: translateX(-50%);
+                padding: 0.2rem;
+                border-width: 2px;
             }
             .hero-logo-brand img {
-                height: 54px;
-                max-width: 80px;
+                height: 52px;
+                width: 52px;
+                max-width: 52px;
+                object-fit: contain;
             }
         }
 
@@ -694,9 +739,9 @@ window.smartsupp||(function(d) {
     </style>
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="GT86Partz - Your trusted source for Toyota GT86, Subaru BRZ, and Scion FRS parts, upgrades, and accessories. Shop performance and OEM parts for your 86 platform.">
+    <meta name="description" content="86PARTS - Your trusted source for Toyota GT86, Subaru BRZ, and Scion FRS parts, upgrades, and accessories. Shop performance and OEM parts for your 86 platform.">
     <meta name="keywords" content="GT86 parts, BRZ parts, FRS parts, Toyota 86, Subaru BRZ, Scion FRS, 86 performance, turbo kits, clutch kits, transmission, differential, car accessories, buy GT86 parts, buy BRZ parts, buy FRS parts, 86 aftermarket, 86 OEM, 86 tuning, 86 shop, 86 store">
-    <link rel="canonical" href="https://www.gt86partz.com/index.html">
+    <link rel="canonical" href="https://www.86PARTS.com/index.html">
 </head>
 <body>
     <!-- Header -->
@@ -704,7 +749,7 @@ window.smartsupp||(function(d) {
         <nav class="navbar">
             <div class="nav-container">
                 <div class="nav-logo">
-                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo.jpg-TcqfBd0xwqxL4ERf3OEAf8TdxOYkYL.jpeg" alt="GT86Partz Logo" class="logo-img">
+                    <img src="images/logo.jpg" alt="86PARTS Logo" class="logo-img">
                 </div>
                 
                 <!-- Desktop Navigation -->
@@ -784,7 +829,7 @@ window.smartsupp||(function(d) {
                 <div class="hero-overlay"></div>
                 <!-- Brand logo at bottom left -->
                 <div class="hero-logo-brand">
-                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo.jpg-TcqfBd0xwqxL4ERf3OEAf8TdxOYkYL.jpeg" alt="GT86Partz Logo">
+                    <img src="images/logo.jpg" alt="86PARTS Logo">
                 </div>
             </div>
             <div class="hero-content">
@@ -799,7 +844,7 @@ window.smartsupp||(function(d) {
                 </div>
                 <div class="container">
                     <h1 class="hero-title animate-fade-up">
-                       Welcome to <span class="text-accent">86PARTZ</span> Store
+                       Welcome to <span class="text-accent">86PARTS</span> Store
                         
                     </h1>
                     <p class="hero-description animate-fade-up delay-1">
@@ -1263,10 +1308,10 @@ window.smartsupp||(function(d) {
             <div class="container">
                 <div class="about-content">
                     <div class="about-text animate-slide-right">
-                        <span class="section-tag">About 86Partz</span>
+                        <span class="section-tag">About 86PARTS</span>
                         <h2 class="section-title">Your Trusted Source for Premium Car Parts</h2>
                         <p class="about-description">
-                            Since 2021, 86Partz has been serving automotive enthusiasts and repair professionals with the highest quality replacement and performance parts. Our mission is to provide exceptional products, competitive prices, and outstanding customer service.
+                            Since 2021, 86PARTS has been serving automotive enthusiasts and repair professionals with the highest quality replacement and performance parts. Our mission is to provide exceptional products, competitive prices, and outstanding customer service.
                         </p>
                         <p class="about-description">
                             With partnerships with leading manufacturers, we offer an unmatched selection for virtually every make and model.
@@ -1313,7 +1358,7 @@ window.smartsupp||(function(d) {
                 <div class="footer-content">
                     <div class="footer-section">
                         <div class="footer-logo">
-                            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo.jpg-TcqfBd0xwqxL4ERf3OEAf8TdxOYkYL.jpeg" alt="GT86Partz Logo" class="footer-logo-img">
+                            <img src="images/logo.jpg" alt="86PARTS Logo" class="footer-logo-img">
                         </div>
                         <p class="footer-description">
                             Your trusted source for high-quality automotive parts and accessories since 2021.
@@ -1353,7 +1398,7 @@ window.smartsupp||(function(d) {
                                 <a href="https://www.facebook.com/share/1FhLq4eraq/?mibextid=wwXIfr" target="_blank" class="social-link">
                                     <i class="fab fa-facebook-f"></i>
                                 </a>
-                                <a href="https://www.instagram.com/86partz_official/" target="_blank" rel="noopener noreferrer" class="social-link social-link-instagram">
+                                <a href="https://www.instagram.com/86PARTS_official/" target="_blank" rel="noopener noreferrer" class="social-link social-link-instagram">
                                     <i class="fab fa-instagram"></i>
                                 </a>
                             </div>
@@ -1362,7 +1407,7 @@ window.smartsupp||(function(d) {
                 </div>
                 
                 <div class="footer-bottom">
-                    <p>&copy; 2025 GT86Partz. All rights reserved.</p>
+                    <p>&copy; 2025 86PARTS. All rights reserved.</p>
                 </div>
             </div>
         </footer>
@@ -1370,9 +1415,16 @@ window.smartsupp||(function(d) {
 
     <script src="script.js"></script>
     <script src="search-data.js"></script>
+    <script src="product-categories.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="products-service.js"></script>
     <script src="search-logic.js"></script>
     <script src="product-routing.js"></script>
-    <script src="social-sharing.js"></script>
+    <script src="search-enhancer.js"></script>
+    <script src="homepage-dynamic-loader.js"></script>
     <script src="update-homepage-products.js"></script>
     <script src="dynamic-meta-tags.js"></script>
     <script>
@@ -1690,7 +1742,25 @@ Used, in great condition`
 
 // Show product detail modal (unified for all sections)
 function showProductDetail(id) {
-    const product = productDetails.find(p => p.id === id);
+    let product = productDetails.find(p => p.id === id);
+    if (!product && window.globalProductRegistry && window.globalProductRegistry[id]) {
+        const p = window.globalProductRegistry[id];
+        product = {
+            id: p.id,
+            title: p.title || p.name,
+            price: typeof p.price === 'number' ? '$' + p.price : String(p.price),
+            images: (p.images && p.images.length) ? p.images : [p.image || 'logo.jpg'],
+            description: p.description || ''
+        };
+    }
+    if (!product && window.ProductsService) {
+        window.ProductsService.getProductById(id).then(function (p) {
+            if (!p) return;
+            if (window.productRouter) window.productRouter.registerProduct(p, p.category);
+            showProductDetail(id);
+        });
+        return;
+    }
     if (!product) return;
 
     // Prevent background scrolling when modal is open

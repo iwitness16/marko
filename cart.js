@@ -144,7 +144,7 @@ function showReceiptModal(order) {
     modal.innerHTML = `<div id="receiptContent" style="background:#fff;max-width:440px;width:95vw;max-height:92vh;overflow-y:auto;padding:2.2rem 1.5rem 2rem 1.5rem;position:relative;text-align:left;box-sizing:border-box;border-radius:0;">
       <button id="closeReceiptModal" style="position:absolute;top:0.7rem;right:1rem;font-size:2rem;background:none;border:none;cursor:pointer;border-radius:0;">&times;</button>
       <div style="text-align:center;margin-bottom:1.5rem;">
-        <img src='https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo.jpg-TcqfBd0xwqxL4ERf3OEAf8TdxOYkYL.jpeg' alt='GT86Partz Logo' style='height:60px;border-radius:50%;margin-bottom:0.5em;'>
+        <img src='images/logo.jpg' alt='86PARTS Logo' style='height:60px;border-radius:50%;margin-bottom:0.5em;'>
         <div style="font-size:1.7rem;font-weight:800;color:#b80000;letter-spacing:1px;margin-bottom:0.2em;">Order Placed!</div>
         <div style="color:#222;font-size:1.08rem;font-weight:500;">Your receipt</div>
       </div>
@@ -175,7 +175,7 @@ function showReceiptModal(order) {
     // update content if already exists
     modal.querySelector('#receiptContent').innerHTML = `<button id="closeReceiptModal" style="position:absolute;top:0.7rem;right:1rem;font-size:2rem;background:none;border:none;cursor:pointer;border-radius:0;">&times;</button>
       <div style="text-align:center;margin-bottom:1.5rem;">
-        <img src='https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo.jpg-TcqfBd0xwqxL4ERf3OEAf8TdxOYkYL.jpeg' alt='GT86Partz Logo' style='height:60px;border-radius:50%;margin-bottom:0.5em;'>
+        <img src='images/logo.jpg' alt='86PARTS Logo' style='height:60px;border-radius:50%;margin-bottom:0.5em;'>
         <div style="font-size:1.7rem;font-weight:800;color:#b80000;letter-spacing:1px;margin-bottom:0.2em;">Order Placed!</div>
         <div style="color:#222;font-size:1.08rem;font-weight:500;">Your receipt</div>
       </div>

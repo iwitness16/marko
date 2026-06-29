@@ -436,6 +436,7 @@ This kit offers a seamless K-swap solution, making installation straightforward 
 };
 
 document.addEventListener('DOMContentLoaded', function() {
+  if (window._categoryLoaderActive) return;
   if (document.getElementById('categoryProducts')) {
     const params = new URLSearchParams(window.location.search);
     const productIdParam = params.get('product');

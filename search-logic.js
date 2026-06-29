@@ -3,8 +3,9 @@
 // 2. Search by name, description, and year (including year ranges)
 // 3. Show results in a dropdown overlay
 
-// Helper: Get all products from SEARCH_INDEX (search-data.js)
+// Helper: Get all products (static + dynamic)
 function getAllProducts() {
+    if (window.getSearchProducts) return window.getSearchProducts();
     if (window.SEARCH_INDEX && Array.isArray(window.SEARCH_INDEX)) {
         return window.SEARCH_INDEX;
     }
@@ -78,8 +79,6 @@ function showSearchResults(results, query) {
             results.map(p => {
                 let img = p.image || (p.images && p.images[0]) || '';
                 let price = p.price ? (typeof p.price === 'string' ? p.price : `$${p.price}`) : '';
-                let slug = (p.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/-+/g, '-');
-                let prettyUrl = window.location.origin + window.location.pathname.replace(/\.html.*/, '') + '/' + p.id + '-' + slug;
                 return `
                 <div class="product-card" data-product-id="${p.id}">
                     <img src="${img}" alt="${p.name}" class="product-image">
@@ -88,7 +87,7 @@ function showSearchResults(results, query) {
                         <div class="product-price">${price}</div>
                         <div class="product-actions" style="margin-bottom:0.7em;">
                             <button class="btn btn-small btn-outline see-details-btn" data-id="${p.id}">See Details</button>
-                            <button class="btn btn-small btn-social copy-link-btn" data-link="${prettyUrl}"><i class="fas fa-share-alt" style="margin-right:0.4em;"></i>Copy Link</button>
+                            <button class="btn btn-small btn-social copy-link-btn" data-id="${p.id}" data-name="${(p.name || '').replace(/"/g, '&quot;')}"><i class="fas fa-share-alt" style="margin-right:0.4em;"></i>Copy Link</button>
                         </div>
                         <button class="btn btn-primary btn-small order-btn" data-id="${p.id}" style="width:100%;">Place Order</button>
                     </div>
@@ -98,14 +97,16 @@ function showSearchResults(results, query) {
     }
     overlay.style.display = 'block';
 
-    // Copy Link functionality
+    // Copy Link — unified routing
     overlay.querySelectorAll('.copy-link-btn').forEach(btn => {
-        btn.onclick = function() {
-            const link = btn.getAttribute('data-link');
-            navigator.clipboard.writeText(link).then(() => {
-                btn.innerHTML = '<i class="fas fa-share-alt" style="margin-right:0.4em;"></i>Link Copied!';
-                setTimeout(() => { btn.innerHTML = '<i class="fas fa-share-alt" style="margin-right:0.4em;"></i>Copy Link'; }, 1400);
-            });
+        btn.onclick = function () {
+            const productId = btn.getAttribute('data-id');
+            const productName = btn.getAttribute('data-name');
+            if (window.productRouter) {
+                window.productRouter.copyProductLink(productId, productName);
+            }
+            btn.innerHTML = '<i class="fas fa-share-alt" style="margin-right:0.4em;"></i>Link Copied!';
+            setTimeout(() => { btn.innerHTML = '<i class="fas fa-share-alt" style="margin-right:0.4em;"></i>Copy Link'; }, 1400);
         };
     });
 
@@ -113,7 +114,7 @@ function showSearchResults(results, query) {
     overlay.querySelectorAll('.see-details-btn').forEach(btn => {
         btn.onclick = function() {
             const id = parseInt(btn.getAttribute('data-id'));
-            const product = (window.SEARCH_INDEX || []).find(p => p.id === id);
+            const product = (window.getSearchProducts ? window.getSearchProducts() : window.SEARCH_INDEX || []).find(p => p.id === id);
             if (!product) return;
             let modal = document.getElementById('searchProductDetailModal');
             if (!modal) {

@@ -337,6 +337,7 @@ window.CategoryProducts = {
 };
 
 document.addEventListener('DOMContentLoaded', function() {
+  if (window._categoryLoaderActive) return;
   if (document.getElementById('categoryProducts')) {
     const params = new URLSearchParams(window.location.search);
     const productIdParam = params.get('product');
